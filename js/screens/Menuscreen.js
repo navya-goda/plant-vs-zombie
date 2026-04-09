@@ -71,12 +71,12 @@ var MenuScreen = (function () {
     }
 
     // Label
-    ctx.font='bold 32px Changa One,cursive';
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.strokeStyle='#001122'; ctx.lineWidth=5; ctx.lineJoin='round';
-    ctx.strokeText(label, x+w/2, y+h/2);
-    ctx.fillStyle=isSelected?'#ffffff':'#aabbc0';
-    ctx.fillText(label, x+w/2, y+h/2);
+    // ctx.font='bold 32px Changa One,cursive';
+    // ctx.textAlign='center'; ctx.textBaseline='middle';
+    // ctx.strokeStyle='#001122'; ctx.lineWidth=5; ctx.lineJoin='round';
+    // ctx.strokeText(label, x+w/2, y+h/2);
+    // ctx.fillStyle=isSelected?'#ffffff':'#aabbc0';
+    // ctx.fillText(label, x+w/2, y+h/2);
 
     ctx.restore();
   }
