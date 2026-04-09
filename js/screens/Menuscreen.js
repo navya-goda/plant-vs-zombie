@@ -43,8 +43,8 @@ var MenuScreen = (function () {
     var glow = isSelected ? (0.6 + Math.sin(pulse)*0.4) : 0;
 
     // Shadow
-    // ctx.fillStyle='rgba(0,0,0,0.2)';
-    // _roundRect(ctx,x+1,y+1,w,h,5); ctx.fill();
+    ctx.fillStyle='rgba(0,0,0,0.2)';
+    _roundRect(ctx,x+1,y+1,w,h,5); ctx.fill();
 
     // Body gradient
     var bg = ctx.createLinearGradient(x,y,x,y+h);
@@ -65,18 +65,18 @@ var MenuScreen = (function () {
     // Arrow indicator
     if (isSelected) {
       ctx.fillStyle='#ffe066';
-      ctx.font='bold 26px Changa One,cursive';
+      ctx.font='bold 36px Changa One,cursive';
       ctx.textAlign='left'; ctx.textBaseline='middle';
-      ctx.fillText('▶', x+14, y+h/2);
+      ctx.fillText('▶', x+39, y+h/2);
     }
 
     // Label
-    // ctx.font='bold 32px Changa One,cursive';
-    // ctx.textAlign='center'; ctx.textBaseline='middle';
-    // ctx.strokeStyle='#001122'; ctx.lineWidth=5; ctx.lineJoin='round';
-    // ctx.strokeText(label, x+w/2, y+h/2);
-    // ctx.fillStyle=isSelected?'#ffffff':'#aabbc0';
-    // ctx.fillText(label, x+w/2, y+h/2);
+    ctx.font='bold 32px Changa One,cursive';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.strokeStyle='#001122'; ctx.lineWidth=5; ctx.lineJoin='round';
+    ctx.strokeText(label, x+w/2, y+h/2);
+    ctx.fillStyle=isSelected?'#ffffff':'#aabbc0';
+    ctx.fillText(label, x+w/2, y+h/2);
 
     ctx.restore();
   }
@@ -95,17 +95,17 @@ var MenuScreen = (function () {
     if (credVisible)   { _drawCredits(); return; }
 
     // Menu panel background
-    var panelW=360, panelH=ITEMS.length*80+40;
-    var panelX=W/2-panelW/2, panelY=H*0.42;
+    var panelW=360, panelH=ITEMS.length*80+20;
+    var panelX=W/2-panelW/2, panelY=H*0.57;
     ctx.save();
     ctx.fillStyle='rgba(0,0,0,0.48)';
-    _roundRect(ctx,panelX-10,panelY-10,panelW+20,panelH+20,14);
+    _roundRect(ctx,panelX-15,panelY-20,panelW+40,panelH+30,14);
     ctx.fill();
     ctx.restore();
 
     // Draw each menu item
     for (var i=0;i<ITEMS.length;i++) {
-      _drawMenuItem(ITEMS[i], panelX, panelY+i*80, panelW, 64, i===selectedItem);
+      _drawMenuItem(ITEMS[i], panelX, panelY+i*80, panelW, 84, i===selectedItem);
     }
   }
 
@@ -132,7 +132,7 @@ var MenuScreen = (function () {
 
     var W=canvas.width, H=canvas.height;
     var panelW=360, panelH=ITEMS.length*80+40;
-    var panelX=W/2-panelW/2, panelY=H*0.42;
+    var panelX=W/2-panelW/2, panelY=H*0.57;
     for (var i=0;i<ITEMS.length;i++) {
       var ix=panelX, iy=panelY+i*80, iw=panelW, ih=64;
       if (cx>=ix&&cx<=ix+iw&&cy>=iy&&cy<=iy+ih) {

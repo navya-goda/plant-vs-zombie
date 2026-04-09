@@ -1,8 +1,4 @@
-// ═══════════════════════════════════════════════════════════════
-//  MapSelectScreen.js v8
-//  State: 'mapSelect'
-//  Keyboard left/right to browse maps, Enter to confirm.
-// ═══════════════════════════════════════════════════════════════
+
 
 var MapSelectScreen = (function () {
 
