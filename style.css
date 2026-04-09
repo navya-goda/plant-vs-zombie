@@ -1,0 +1,187 @@
+/* ═══════════════════════════════════════
+   Plants vs Zombies – style.css v7
+═══════════════════════════════════════ */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background:#000;
+  font-family:'Changa One', cursive;
+  display:flex; align-items:center; justify-content:center;
+  min-height:100vh; overflow:hidden;
+}
+
+#gameWrapper {
+  position:relative; display:inline-block; line-height:0;
+  box-shadow:0 0 80px rgba(0,0,0,0.95);
+}
+
+#gameCanvas {
+  display:block;
+  max-width:100vw;
+  max-height:100vh;
+}
+
+/* ── Drag ghost ── */
+#dragGhost {
+  position:fixed; pointer-events:none; z-index:9999;
+  display:none; width:56px; height:68px;
+  transform:translate(-50%,-50%);
+  border:3px solid #8bc34a; border-radius:8px;
+  background:rgba(30,64,16,0.9);
+  box-shadow:0 0 18px rgba(139,195,74,0.8);
+  overflow:hidden;
+}
+#dragGhostCanvas { width:100%; height:100%; image-rendering:pixelated; }
+
+/* ══════════════════════════════════════
+   SEED TRAY
+══════════════════════════════════════ */
+#seedTray {
+  position:absolute; top:0; left:0; right:0; height:88px;
+  background:linear-gradient(180deg,rgba(10,30,0,0.93) 0%,rgba(20,50,0,0.72) 70%,transparent 100%);
+  display:flex; align-items:center; padding:6px 14px; gap:10px; z-index:10;
+}
+
+#sunCounter {
+  display:flex; align-items:center; gap:6px;
+  background:rgba(0,0,0,0.55); border:2px solid #fdd835;
+  border-radius:8px; padding:5px 10px; min-width:88px; flex-shrink:0;
+}
+#sunIcon { width:30px; height:30px; object-fit:contain; filter:drop-shadow(0 0 6px #fdd835); }
+#sunCountText { font-size:26px; color:#fdd835; -webkit-text-stroke:1.5px #000; line-height:1; }
+
+/* Seed card – bigger than before */
+.seed-card {
+  width:84px; height:86px;
+  border:3px solid #4a7a20; border-radius:7px;
+  background:linear-gradient(160deg,#1a3a08 0%,#2a5a10 60%,#327020 100%);
+  display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-end; padding-bottom:5px;
+  cursor:grab; position:relative; overflow:hidden; flex-shrink:0;
+  transition:transform 0.1s, border-color 0.1s, box-shadow 0.1s;
+  user-select:none;
+}
+.seed-card:hover:not(.disabled) {
+  transform:translateY(-5px) scale(1.07);
+  border-color:#8bc34a; box-shadow:0 6px 18px rgba(139,195,74,0.55);
+}
+.seed-card.disabled { filter:grayscale(0.75) brightness(0.42); cursor:not-allowed; }
+
+.card-canvas {
+  display:block; image-rendering:pixelated;
+  width:56px; height:64px; flex-shrink:0;
+  margin-top:4px;
+}
+.card-name {
+  font-size:11px; color:#c8e6c9; line-height:1.2;
+  text-align:center; margin-top:2px;
+}
+
+/* Cooldown mask grows from top down to cover card */
+.cooldown-mask {
+  position:absolute; top:0; left:0; right:0; height:0;
+  background:rgba(0,0,0,0.65); border-radius:5px 5px 0 0;
+  transition:height 0.12s linear; pointer-events:none;
+}
+
+/* ══════════════════════════════════════
+   HUD RIGHT
+══════════════════════════════════════ */
+#hudRight {
+  position:absolute;
+  top:6px; right:10px;
+  display:flex; align-items:center; gap:15px;
+  z-index:10; pointer-events:none;
+}
+
+.hud-pill {
+  display:flex; align-items:center;
+  height:44px; gap:5px; padding:4px 10px;
+}
+
+/* Heart icon */
+.hud-icon {
+  font-size:36px;
+  color:#e53935;
+  line-height:1;
+}
+
+/* "Wave" label */
+.hud-label {
+  font-size:32px;
+  color:#ffffff;
+  -webkit-text-stroke:1.5px #000;
+  line-height:1;
+}
+
+/* The numeric value (hearts count, wave number) */
+.hud-value {
+  font-size:44px;
+  color:#ffe066;
+  -webkit-text-stroke:2px #000;
+  text-shadow:0 0 12px rgba(255,220,0,0.7);
+  line-height:1;
+}
+
+/* ══════════════════════════════════════
+   WAVE BANNER
+══════════════════════════════════════ */
+#waveBanner {
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  font-size:54px; color:#ffe066;
+  -webkit-text-stroke:2px #000;
+  text-shadow:0 0 28px rgba(255,220,0,0.95);
+  pointer-events:none; z-index:25; opacity:0;
+  transition:opacity 0.45s; white-space:nowrap;
+}
+
+/* ══════════════════════════════════════
+   EXPLOSION OVERLAY
+══════════════════════════════════════ */
+#explosionOverlay {
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 50%,
+    rgba(255,140,0,0.82) 0%,rgba(255,60,0,0.35) 40%,transparent 70%);
+  pointer-events:none; z-index:15; opacity:0; transition:opacity 0.06s;
+}
+
+/* ══════════════════════════════════════
+   SCREENS
+══════════════════════════════════════ */
+.screen {
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:22px; background:rgba(0,0,0,0.72); z-index:50;
+}
+.screen h1 {
+  font-size:72px; color:#76c442;
+  -webkit-text-stroke:3px #000; text-shadow:0 0 30px currentColor; line-height:1;
+}
+.screen h1.red  { color:#f44336; }
+.screen h1.gold { color:#ffe066; }
+.screen p {
+  color:#ccc; font-size:16px; text-align:center;
+  max-width:520px; line-height:1.7;
+}
+
+.btn {
+  font-family:'Changa One', cursive; font-size:26px;
+  padding:14px 44px; background:#388e3c; color:#fff;
+  border:3px solid #1b5e20; border-radius:8px; cursor:pointer;
+  -webkit-text-stroke:1px #000; transition:background 0.15s, transform 0.1s;
+}
+.btn:hover { background:#4caf50; transform:scale(1.05); }
+
+/* ══════════════════════════════════════
+   FLOAT TEXT (sun collected)
+══════════════════════════════════════ */
+.float-text {
+  position:absolute; color:#fdd835; font-size:22px;
+  -webkit-text-stroke:1px #000; pointer-events:none; z-index:20;
+  animation:floatUp 0.95s ease-out forwards;
+}
+@keyframes floatUp {
+  0%   { opacity:1; transform:translateY(0); }
+  100% { opacity:0; transform:translateY(-52px); }
+}

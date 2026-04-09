@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plants vs Zombies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Changa+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="gameWrapper">
+  <canvas id="gameCanvas" width="1280" height="720"></canvas>
+  <div id="dragGhost"><canvas id="dragGhostCanvas" width="56" height="68"></canvas></div>
+
+  <!-- SEED TRAY – hidden until game starts -->
+  <div id="seedTray" style="display:none">
+    <div id="sunCounter">
+      <img src="img/sundrop.png" id="sunIcon" alt="sun"
+           />
+      <span id="sunCountText">150</span>
+    </div>
+    <div class="seed-card" id="card-peashooter" data-type="peashooter">
+      <canvas class="card-canvas" id="cc-peashooter" width="48" height="58"></canvas>
+      <div class="card-name">Peashooter</div>
+      <div class="cooldown-mask" id="cd-peashooter"></div>
+    </div>
+    <div class="seed-card" id="card-sunflower" data-type="sunflower">
+      <canvas class="card-canvas" id="cc-sunflower" width="48" height="58"></canvas>
+      <div class="card-name">Sunflower</div>
+      <div class="cooldown-mask" id="cd-sunflower"></div>
+    </div>
+    <div class="seed-card" id="card-cherrybomb" data-type="cherrybomb">
+      <canvas class="card-canvas" id="cc-cherrybomb" width="48" height="58"></canvas>
+      <div class="card-name">Cherry Bomb</div>
+      <div class="cooldown-mask" id="cd-cherrybomb"></div>
+    </div>
+  </div>
+
+  <!-- HUD – hidden until game starts -->
+  <div id="hudRight" style="display:none">
+    <div class="hud-pill">
+      <span class="hud-icon">&#10084;</span>
+      <span class="hud-value" id="hudHearts">5</span>
+    </div>
+    <div class="hud-pill">
+      <span class="hud-label">Wave&nbsp;</span>
+      <span class="hud-value" id="hudWave">1</span>
+    </div>
+  </div>
+
+  <div id="waveBanner">WAVE 1</div>
+  <div id="explosionOverlay"></div>
+
+  <div class="screen" id="gameOverScreen" style="display:none">
+    <h1 class="red">GAME OVER</h1>
+    <p>The zombies overran your garden!</p>
+    <button class="btn" id="btnRestart">&#8635; Try Again</button>
+  </div>
+  <div class="screen" id="victoryScreen" style="display:none">
+    <h1 class="gold">YOU WIN! </h1>
+    <img src="img/trophy.png"/>
+    <p>You defended your home from all zombie waves!</p>
+    <button class="btn" id="btnPlayAgain">&#8635; Play Again</button>
+  </div>
+</div>
+
+<!-- v=8 cache-busting -->
+<script src="js/constants.js?v=8"></script>
+<script src="js/globals.js?v=8"></script>
+<script src="js/classes/Sprite.js?v=8"></script>
+<script src="js/classes/Projectile.js?v=8"></script>
+<script src="js/classes/SunDrop.js?v=8"></script>
+<script src="js/classes/PlacementTile.js?v=8"></script>
+<script src="js/classes/Plant.js?v=8"></script>
+<script src="js/classes/Sunflower.js?v=8"></script>
+<script src="js/classes/CherryBomb.js?v=8"></script>
+<script src="js/classes/Enemy.js?v=8"></script>
+<script src="js/classes/Lawnmower.js?v=8"></script>
+<script src="js/screens/MenuScreen.js?v=8"></script>
+<script src="js/screens/MapSelectScreen.js?v=8"></script>
+<script src="js/ui.js?v=8"></script>
+<script src="js/index.js?v=8"></script>
+</body>
+</html>
